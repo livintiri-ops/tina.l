@@ -3,230 +3,567 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tina. L — Авторское автоателье и мастерская перешива мягкой мебели</title>
+  <title>Сам себе прораб — 11 строительных онлайн-калькуляторов для ремонта и стройки</title>
+  <meta name="description" content="Сам себе прораб: бесплатные строительные онлайн-калькуляторы расчёта кабеля и автомата, стяжки, штукатурки, шпаклёвки, обоев, грунтовки, краски, плитки, ламината, радиаторов и тёплого пола.">
   <link rel="stylesheet" href="style.css">
-</head>
-<script src="app.js"></script>
-<div class="mob-bar">
-  <a href="tel:+37368880491" class="mob-call">Позвонить</a>
-  <a href="#calculator" class="mob-calc">Рассчитать цену</a>
-</div>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Сколько мешков пескобетона М300 нужно на 1 м² стяжки толщиной 5 см?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Средний расход сухой цементно-песчаной смеси (ЦПС М300) составляет 18–20 кг на 1 м² при слое 10 мм. На слой 50 мм потребуется около 95–100 кг смеси на квадратный метр (2,5 мешка по 40 кг)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Какой запас плитки и ламината нужно брать при покупке?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Для прямой укладки ламината берут 7% запаса, для прямой укладки плитки — 10%. При диагональной раскладке рекомендуется закладывать 15% запаса."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Почему нельзя ставить автомат 25 А на кабель 2,5 мм² для обычных розеток?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Бытовые розетки рассчитаны на ток 16 А. При установке автомата 25 А розетка может перегреться и оплавиться до срабатывания защиты."
+        }
+      }
+    ]
+  }
+  </script>
 
-<script src="app.js"></script>
-<script src="gallery.js"></script>
-<script src="bot.js"></script>
+</head> 
+<script src="calc.js"></script>
 <body>
 
 <header>
   <div class="container nav">
-    <a href="#" class="brand">
-      <div class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6c7b2" stroke-width="1.6">
-          <circle cx="6" cy="6" r="3"></circle>
-          <circle cx="6" cy="18" r="3"></circle>
-          <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-          <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-          <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-        </svg>
-      </div>
-      <div>
-        <span class="brand-name">Tina. L</span>
-        <span class="brand-sub">Auto &amp; Interior Atelier</span>
-      </div>
-    </a>
-
+    <a href="index.html" class="logo"><span>САМ СЕБЕ</span> ПРОРАБ</a>
     <nav class="nav-links">
-      <a href="#calculator">Калькулятор</a>
-      <a href="#materials">Материалы</a>
-      <a href="#works">Работы мастерской</a>
-      <a href="#estimate">Заявка</a>
+      <a href="#calc-section" onclick="openCalcTab('electro')">Электрика</a>
+      <a href="#calc-section" onclick="openCalcTab('screed')">Стяжка</a>
+      <a href="#calc-section" onclick="openCalcTab('plaster')">Штукатурка</a>
+      <a href="#calc-section" onclick="openCalcTab('putty')">Шпаклёвка</a>
+      <a href="#calc-section" onclick="openCalcTab('wallpaper')">Обои</a>
+      <a href="#calc-section" onclick="openCalcTab('paint')">Краска</a>
     </nav>
-    <a href="tel:+37368880491" class="phone">+373 (68)880491</a>
   </div>
 </header>
 
-<main>
-  <section class="hero" style="border-top:none;">
-    <div class="container hero-grid">
-      <div>
-        <div class="kicker">Ателье индивидуального пошива • Tina. L</div>
-        <h1>Безупречный крой и реставрация салонов авто и мягкой мебели</h1>
-        <p class="hero-sub">
-          Индивидуальный пошив по заводским и авторским лекалам. Восстанавливаем анатомию кресел,
-          перетягиваем сиденья, рули и потолки автомобилей, обновляем диваны и изголовья кроватей.
-        </p>
-        <div class="hero-actions">
-          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
-          <a href="#works" class="btn btn-outline">Смотреть работы</a>
+<main class="container main-layout">
+  <div id="calc-section">
+    <h1>Сам себе прораб — строительные онлайн-калькуляторы</h1>
+    <p class="lead">Точный расчёт черновых и чистовых материалов, электрики и отопления с учётом технологического запаса.</p>
+    <!-- СВОДНЫЙ СПИСОК ЗАКУПКИ МАТЕРИАЛОВ -->
+    <div class="sidebar-box" style="border-color:#93c5fd; background:#f8fafc;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:15px; color:#0f172a;">📋 Список закупки</strong>
+        <button type="button" onclick="clearShoppingList()" style="background:none; border:none; color:#ef4444; font-size:12px; cursor:pointer;">Очистить</button>
+      </div>
+      <ul id="shop-list" style="list-style:none; display:grid; gap:6px; font-size:13px; color:#334155; margin-bottom:12px;">
+        <li style="color:#94a3b8;">Пока пусто. Нажмите «+ В список» после расчёта в любом калькуляторе.</li>
+      </ul>
+      <button type="button" id="copy-shop-btn" onclick="copyShoppingList()" style="width:100%; padding:9px 12px; border-radius:8px; border:none; background:#2563eb; color:#fff; font-weight:600; font-size:13px; cursor:pointer;">Скопировать список</button>
+    </div>
+
+    <div class="calc-tabs">
+      <button type="button" id="btn-electro" class="ctab active" onclick="openCalcTab('electro')">⚡ Кабель и автомат</button>
+      <button type="button" id="btn-screed" class="ctab" onclick="openCalcTab('screed')">🧱 Стяжка пола</button>
+      <button type="button" id="btn-plaster" class="ctab" onclick="openCalcTab('plaster')">🏗 Штукатурка</button>
+      <button type="button" id="btn-putty" class="ctab" onclick="openCalcTab('putty')">🪣 Шпаклёвка</button>
+      <button type="button" id="btn-primer" class="ctab" onclick="openCalcTab('primer')">💧 Грунтовка</button>
+      <button type="button" id="btn-wallpaper" class="ctab" onclick="openCalcTab('wallpaper')">🧻 Обои и клей</button>
+      <button type="button" id="btn-paint" class="ctab" onclick="openCalcTab('paint')">🎨 Краска</button>
+      <button type="button" id="btn-tile" class="ctab" onclick="openCalcTab('tile')">🔲 Плитка и клей</button>
+      <button type="button" id="btn-laminate" class="ctab" onclick="openCalcTab('laminate')">🪵 Ламинат</button>
+      <button type="button" id="btn-heating" class="ctab" onclick="openCalcTab('heating')">🔥 Радиаторы</button>
+      <button type="button" id="btn-warmfloor" class="ctab" onclick="openCalcTab('warmfloor')">🌡 Тёплый пол</button>
+    </div>
+    <!-- 1. ЭЛЕКТРИКА -->
+    <div id="panel-electro" class="card calc-panel">
+      <h2>Расчёт сечения медного кабеля и номинала автомата (ПУЭ)</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Суммарная мощность нагрузки, Вт</label>
+          <input type="number" id="el-power" value="3500" min="100" max="50000" oninput="calcElectro()">
+        </div>
+        <div class="field">
+          <label>Длина трассы (линии), м</label>
+          <input type="number" id="el-length" value="25" min="1" max="1000" oninput="calcElectro()">
+        </div>
+        <div class="field">
+          <label>Напряжение сети</label>
+          <select id="el-volt" onchange="calcElectro()">
+            <option value="220">220 В (Однофазная сеть)</option>
+            <option value="380">380 В (Трёхфазная сеть)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Способ прокладки кабеля</label>
+          <select id="el-install" onchange="calcElectro()">
+            <option value="hidden">Скрытая (в штробе / гофре / под стяжкой)</option>
+            <option value="open">Открытая (в лотке / по воздуху)</option>
+          </select>
         </div>
       </div>
-
-      <div class="card" id="estimate">
-        <h3>Заявка на расчет стоимости</h3>
-        <p>Опишите задачу или марку автомобиля — мастер свяжется с вами для точного расчёта и подбора материалов.</p>
-        <form id="atelier-form">
-          <div class="field">
-            <label>Ваше имя</label>
-            <input type="text" id="client-name" placeholder="Например, Алексей" required>
-          </div>
-          <div class="field">
-            <label>Телефон (Viber / WhatsApp / Telegram)</label>
-            <input type="tel" id="client-phone" placeholder="+373 60 000 000" required>
-          </div>
-          <div class="field">
-            <label>Направление работы</label>
-            <select id="work-category">
-              <option value="Автосалон">Автосалон (сиденья, руль, потолок, карты)</option>
-              <option value="Мягкая мебель">Мягкая мебель (диван, кресла, стулья, изголовье)</option>
-              <option value="Локальный ремонт">Локальный ремонт (боковина, прожог, замена ППУ)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Детали заказа (марка авто или габариты мебели)</label>
-            <textarea id="work-desc" rows="2" placeholder="Например: перешив 2 передних кресел или углового дивана"></textarea>
-          </div>
-          <button type="submit" id="atelier-submit-btn" class="btn btn-primary" style="width:100%;">Отправить на расчет</button>
-          <p id="atelier-status" style="margin-top:12px; font-size:13.5px; text-align:center; display:none;"></p>
-        </form>
+      <div class="result-box">
+        <div class="res-item"><span>Расчётный ток:</span><strong id="el-res-amp">15.9 А</strong></div>
+        <div class="res-item"><span>Кабель и метраж (+10% запас):</span><strong id="el-res-cable">3×2.5 мм² — 28 м</strong></div>
+        <div class="res-item"><span>Номинал автомата:</span><strong id="el-res-breaker">16 А</strong></div>
       </div>
     </div>
-  </section>
 
-  <section id="calculator">
-    <div class="container">
-      <div class="calc-head">
-        <div>
-          <h2 style="margin-bottom:4px;">Калькулятор стоимости (MDL)</h2>
-          <p class="section-desc" style="margin-bottom:0;">Быстрый расчёт ориентировочной стоимости перешива.</p>
+
+    <!-- 2. СТЯЖКА ПОЛА -->
+    <div id="panel-screed" class="card calc-panel" style="display:none;">
+      <h2>Расчёт смеси для стяжки пола (ЦПС М300 / Пескобетон)</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь помещения, м²</label>
+          <input type="number" id="sc-area" value="50" min="1" max="1000" oninput="calcScreed()">
         </div>
-        <div class="calc-tabs">
-          <button type="button" id="tab-auto" class="ctab active">Автосалон</button>
-          <button type="button" id="tab-mebel" class="ctab">Мягкая мебель</button>
+        <div class="field">
+          <label>Средняя толщина слоя, мм</label>
+          <input type="number" id="sc-thick" value="60" min="10" max="300" oninput="calcScreed()">
+        </div>
+        <div class="field">
+          <label>Вес одного мешка, кг</label>
+          <select id="sc-bag" onchange="calcScreed()">
+            <option value="40">40 кг (стандартный мешок ЦПС)</option>
+            <option value="50">50 кг (крупный мешок)</option>
+            <option value="25">25 кг (ровнитель / наливной пол)</option>
+          </select>
         </div>
       </div>
-
-      <div class="card">
-        <div class="calc-inputs">
-          <div class="field" style="margin-bottom:0;">
-            <label>Что требуется перешить</label>
-            <select id="select-auto">
-              <option value="1300">Перетяжка руля (от 1 300 MDL)</option>
-              <option value="450">Перетяжка ручки КПП / кулисы (от 450 MDL)</option>
-              <option value="1100">Ремонт боковины сиденья (от 1 100 MDL)</option>
-              <option value="5500">Перешив 2 передних кресел (от 5 500 MDL)</option>
-              <option value="12000">Полный перешив салона (от 12 000 MDL)</option>
-              <option value="3500">Перетяжка потолка и стоек (от 3 500 MDL)</option>
-            </select>
-            <select id="select-mebel" style="display:none;">
-              <option value="500">Перетяжка стула или пуфа (от 500 MDL)</option>
-              <option value="2000">Перетяжка интерьерного кресла (от 2 000 MDL)</option>
-              <option value="4800">Перетяжка прямого дивана (от 4 800 MDL)</option>
-              <option value="7200">Перетяжка углового дивана (от 7 200 MDL)</option>
-              <option value="2800">Изголовье кровати (от 2 800 MDL)</option>
-            </select>
-          </div>
-
-          <div class="field" style="margin-bottom:0;">
-            <label>Категория материала</label>
-            <select id="calc-mat-coef">
-              <option value="1">Стандарт: Экокожа Nappa / Велюр</option>
-              <option value="1.3">Премиум: Алькантара / Флок</option>
-              <option value="1.65">Люкс: Натуральная кожа КРС</option>
-            </select>
-          </div>
-
-          <div class="field" style="margin-bottom:0;">
-            <label>Дополнительно</label>
-            <select id="calc-extra">
-              <option value="0">Без доп. работ</option>
-              <option value="1200">Восстановление ППУ (+1 200 MDL)</option>
-              <option value="2000">Сложный крой / строчка (+2 000 MDL)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="calc-bottom">
-          <div>
-            <span style="font-size:12.5px; color:#9ca3af; display:block;">Предварительная оценка:</span>
-            <strong id="calc-sum-display" style="font-size:28px; color:#d6c7b2; font-family:Georgia, serif;">от 1 300 MDL</strong>
-          </div>
-          <button type="button" id="apply-calc-btn" class="btn btn-primary">Перенести расчёт в заявку ↑</button>
-        </div>
+      <div class="result-box">
+        <div class="res-item"><span>Объём раствора:</span><strong id="sc-res-vol">3.00 м³</strong></div>
+        <div class="res-item"><span>Вес смеси (+5% запас):</span><strong id="sc-res-weight">6 300 кг</strong></div>
+        <div class="res-item"><span>Количество мешков:</span><strong id="sc-res-bags">158 шт.</strong></div>
       </div>
     </div>
-  </section>
 
-  <section id="materials">
-    <div class="container">
-      <h2>Подбор материалов и фактур</h2>
-      <p class="section-desc">Нажмите на материал, чтобы посмотреть его характеристики и область применения.</p>
-
-      <div class="swatch-tabs">
-        <button type="button" class="swatch-btn active" data-mat="nappa">
-          <span class="swatch-dot" style="background:#27272a; border:1px solid #555;"></span> Экокожа Nappa
-        </button>
-        <button type="button" class="swatch-btn" data-mat="leather">
-          <span class="swatch-dot" style="background:#854d27;"></span> Натуральная кожа
-        </button>
-        <button type="button" class="swatch-btn" data-mat="alcantara">
-          <span class="swatch-dot" style="background:#475569;"></span> Алькантара
-        </button>
-        <button type="button" class="swatch-btn" data-mat="velour">
-          <span class="swatch-dot" style="background:#d6c7b2;"></span> Антивандальный велюр
-        </button>
-      </div>
-
-      <div class="swatch-detail">
-        <div>
-          <h3 id="mat-title" style="font-size:20px; color:#d6c7b2; margin-bottom:8px;">Автомобильная экокожа Nappa (микрофибра)</h3>
-          <p id="mat-desc" style="color:#9ca3af; font-size:14.5px;">
-            Гладкая матовая текстура, визуально неотличимая от натуральной кожи. Основа из микрофибры обеспечивает высокую прочность на разрыв и устойчивость к морозам до -35 °C.
-          </p>
-          <div class="spec-pills" id="mat-pills">
-            <span class="spec-pill">Износостойкость: &gt; 100 000 циклов</span>
-            <span class="spec-pill">Морозостойкость: до -35 °C</span>
-          </div>
+    <!-- 3. ШТУКАТУРКА СТЕН -->
+    <div id="panel-plaster" class="card calc-panel" style="display:none;">
+      <h2>Расчёт штукатурки стен по маякам</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь стен (за вычетом проёмов), м²</label>
+          <input type="number" id="pl-area" value="85" min="1" max="2000" oninput="calcPlaster()">
         </div>
-        <div style="background:#121417; border:1px solid #2f3540; border-radius:8px; padding:16px;">
-          <strong style="display:block; font-size:13.5px; color:#f3f4f6; margin-bottom:6px;">Рекомендуем для:</strong>
-          <span id="mat-use" style="font-size:13.5px; color:#9ca3af;">Сидений автомобилей, дверных карт, подлокотников и изголовий кроватей.</span>
+        <div class="field">
+          <label>Средняя толщина слоя, мм</label>
+          <input type="number" id="pl-thick" value="20" min="5" max="100" oninput="calcPlaster()">
+        </div>
+        <div class="field">
+          <label>Тип штукатурки (мешок 30 кг)</label>
+          <select id="pl-type" onchange="calcPlaster()">
+            <option value="8.5">Гипсовая (Rotband / Волма — ~8.5 кг/м² на 10 мм)</option>
+            <option value="16">Цементная (санузлы / фасад — ~16 кг/м² на 10 мм)</option>
+          </select>
         </div>
       </div>
-    </div>
-  </section>
-
-    <!-- СЕКЦИЯ ГАЛЕРЕИ РАБОТ -->
-  <section id="works">
-    <div class="container">
-      <h2>Работы мастерской Tina. L</h2>
-      <p class="section-desc">Нажмите на карточку направления, чтобы открыть все фотографии выполненных работ.</p>
-
-      <div class="filter-row">
-        <button type="button" class="fbtn active" data-cat="all">Все работы</button>
-        <button type="button" class="fbtn" data-cat="auto">Автосалон</button>
-        <button type="button" class="fbtn" data-cat="mebel">Мягкая мебель</button>
+      <div class="result-box">
+        <div class="res-item"><span>Вес смеси (+5% запас):</span><strong id="pl-res-weight">1 518 кг</strong></div>
+        <div class="res-item"><span>Мешков по 30 кг:</span><strong id="pl-res-bags">51 мешок</strong></div>
+        <div class="res-item"><span>Маяков (3 м):</span><strong id="pl-res-beacons">22 шт.</strong></div>
       </div>
-
-      <!-- Сюда gallery.js автоматически выведет карточки Автосалона и Мебели -->
-      <div class="works-grid" id="works-grid"></div>
     </div>
-  </section>
 
-  <!-- ВСПЛЫВАЮЩЕЕ ОКНО ПРОСМОТРА ФОТОГРАФИЙ -->
-  <div id="tina-modal" style="display:none; position:fixed; inset:0; background:rgba(12,13,15,0.94); z-index:999; align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#191c21; border:1px solid #d6c7b2; border-radius:12px; max-width:900px; width:100%; padding:22px; position:relative; max-height:92vh; overflow-y:auto;">
-      <button type="button" id="tm-close" style="position:absolute; top:12px; right:16px; background:none; border:none; color:#9ca3af; font-size:30px; cursor:pointer; line-height:1;">×</button>
-      <div id="tm-cat" style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#d6c7b2; font-weight:600; margin-bottom:4px;"></div>
-      <h3 id="tm-title" style="font-size:22px; margin-bottom:4px;"></h3>
-      <p id="tm-caption" style="color:#d6c7b2; font-size:13.5px; margin-bottom:14px;"></p>
-
-      <div style="position:relative; background:#121417; border:1px solid #2f3540; border-radius:8px; height:400px; display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:12px;">
-        <button type="button" id="tm-prev" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); background:rgba(18,20,23,0.85); color:#f3f4f6; border:1px solid #2f3540; width:38px; height:38px; border-radius:50%; font-size:20px; cursor:pointer;">‹</button>
-        <img id="tm-img" src="" alt="" style="max-width:100%; max-height:100%; object-fit:contain;">
-        <button type="button" id="tm-next" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:rgba(18,20,23,0.85); color:#f3f4f6; border:1px solid #2f3540; width:38px; height:38px; border-radius:50%; font-size:20px; cursor:pointer;">›</button>
+    <!-- 4. ШПАКЛЁВКА -->
+    <div id="panel-putty" class="card calc-panel" style="display:none;">
+      <h2>Расчёт шпаклёвки стен и потолков</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь поверхности, м²</label>
+          <input type="number" id="pt-area" value="90" min="1" max="2000" oninput="calcPutty()">
+        </div>
+        <div class="field">
+          <label>Вид шпаклёвки и назначение</label>
+          <select id="pt-type" onchange="calcPutty()">
+            <option value="1.1|20">Финишная полимерная под обои (1 слой ~1.1 кг/м², мешок 20 кг)</option>
+            <option value="2.2|20">Под покраску в 2 слоя (~2.2 кг/м², мешок 20 кг)</option>
+            <option value="3.5|25">Базовая выравнивающая (слой 3 мм ~3.5 кг/м², мешок 25 кг)</option>
+            <option value="1.5|18">Готовая паста (ведро 18 кг, 2 тонких слоя)</option>
+          </select>
+        </div>
       </div>
-
-      <div id="tm-thumbs" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px;"></div>
-      <p id="tm-desc" style="color:#9ca3af; font-size:14px; border-top:1px solid #2f3540; padding-top:12px;"></p>
+      <div class="result-box">
+        <div class="res-item"><span>Общий расход (+5% запас):</span><strong id="pt-res-weight">104 кг</strong></div>
+        <div class="res-item"><span>Количество упаковок:</span><strong id="pt-res-packs">6 шт.</strong></div>
+      </div>
     </div>
-  </div>
+
+    <!-- 5. ГРУНТОВКА -->
+    <div id="panel-primer" class="card calc-panel" style="display:none;">
+      <h2>Расчёт грунтовки глубокого проникновения и Бетоноконтакта</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь обработки (стены / пол / потолок), м²</label>
+          <input type="number" id="pr-area" value="120" min="1" max="3000" oninput="calcPrimer()">
+        </div>
+        <div class="field">
+          <label>Тип состава</label>
+          <select id="pr-type" onchange="calcPrimer()">
+            <option value="0.15">Грунтовка глубокого проникновения (~150 мл/м²)</option>
+            <option value="0.3">Бетоноконтакт с кварцевым песком (~300 мл/м²)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Количество слоёв</label>
+          <select id="pr-layers" onchange="calcPrimer()">
+            <option value="1">1 слой</option>
+            <option value="2" selected>2 слоя (перед штукатуркой / шпаклёвкой)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Требуемый объём (+5% запас):</span><strong id="pr-res-liters">37.8 л</strong></div>
+        <div class="res-item"><span>Канистр по 10 л:</span><strong id="pr-res-cans">4 канистры</strong></div>
+      </div>
+    </div>
+
+       <!-- 6. ОБОИ И КЛЕЙ -->
+    <div id="panel-wallpaper" class="card calc-panel" style="display:none;">
+      <h2>Расчёт рулонов обоев и обойного клея</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Периметр комнаты (за вычетом дверей/окон), м</label>
+          <input type="number" id="wp-perim" value="16" min="2" max="500" oninput="calcWallpaper()">
+        </div>
+        <div class="field">
+          <label>Высота потолков, м</label>
+          <input type="number" id="wp-height" value="2.7" step="0.05" min="1.5" max="6" oninput="calcWallpaper()">
+        </div>
+        <div class="field">
+          <label>Размер рулона</label>
+          <select id="wp-roll" onchange="calcWallpaper()">
+            <option value="1.06|10.05">1,06 × 10,05 м (метровые флизелиновые)</option>
+            <option value="0.53|10.05">0,53 × 10,05 м (стандартные)</option>
+            <option value="1.06|25">1,06 × 25,0 м (под покраску)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Подгон рисунка (раппорт)</label>
+          <select id="wp-rapport" onchange="calcWallpaper()">
+            <option value="0.05">Без подгона рисунка (+5 см на подрезку)</option>
+            <option value="0.32">С подгоном рисунка (раппорт 32 см)</option>
+            <option value="0.64">Крупный рисунок (раппорт 64 см)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Необходимо рулонов:</span><strong id="wp-res-rolls">6 рулонов</strong></div>
+        <div class="res-item"><span>Обойный клей (пачки по 250–300 г):</span><strong id="wp-res-glue">2 пачки</strong></div>
+      </div>
+    </div>
+
+    <!-- 7. КРАСКА -->
+    <div id="panel-paint" class="card calc-panel" style="display:none;">
+      <h2>Расчёт интерьерной или фасадной краски</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь окрашивания, м²</label>
+          <input type="number" id="pn-area" value="65" min="1" max="2000" oninput="calcPaint()">
+        </div>
+        <div class="field">
+          <label>Количество слоёв</label>
+          <select id="pn-layers" onchange="calcPaint()">
+            <option value="2" selected>2 слоя (стандартное окрашивание)</option>
+            <option value="1">1 слой (обновление цвета)</option>
+            <option value="3">3 слоя (перекрытие тёмного тона)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Укрывистость краски (расход на 1 слой)</label>
+          <select id="pn-rate" onchange="calcPaint()">
+            <option value="0.12">Гладкие шпаклёванные стены (~120 мл/м²)</option>
+            <option value="0.16">Обои под покраску / стеклохолст (~160 мл/м²)</option>
+            <option value="0.22">Фактурная штукатурка / фасад (~220 мл/м²)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Требуемый объём краски (+5% запас):</span><strong id="pn-res-liters">16.4 л</strong></div>
+        <div class="res-item"><span>Рекомендуемая фасовка:</span><strong id="pn-res-cans">2 ведра (по 9–10 л)</strong></div>
+      </div>
+    </div>
+
+    <!-- 8. ПЛИТКА И КЛЕЙ -->
+    <div id="panel-tile" class="card calc-panel" style="display:none;">
+      <h2>Расчёт керамической плитки и плиточного клея</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь облицовки, м²</label>
+          <input type="number" id="tl-area" value="24" min="1" max="500" oninput="calcTile()">
+        </div>
+        <div class="field">
+          <label>Формат плитки</label>
+          <select id="tl-size" onchange="calcTile()">
+            <option value="0.36">60×60 см (керамогранит)</option>
+            <option value="0.72">60×120 см (крупный формат)</option>
+            <option value="0.18">30×60 см (настенная плитка)</option>
+            <option value="0.09">30×30 см (стандарт)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Запас на подрезку</label>
+          <select id="tl-reserve" onchange="calcTile()">
+            <option value="1.1">10% (прямая раскладка)</option>
+            <option value="1.15">15% (диагональ / много углов)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Площадь с запасом:</span><strong id="tl-res-area">26.4 м²</strong></div>
+        <div class="res-item"><span>Количество плиток:</span><strong id="tl-res-pcs">74 шт.</strong></div>
+        <div class="res-item"><span>Плиточный клей (25 кг):</span><strong id="tl-res-glue">6 мешков</strong></div>
+      </div>
+    </div>
+
+    <!-- 9. ЛАМИНАТ И ПЛИНТУС -->
+    <div id="panel-laminate" class="card calc-panel" style="display:none;">
+      <h2>Расчёт ламината, подложки и плинтуса</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь пола, м²</label>
+          <input type="number" id="lm-area" value="42" min="1" max="500" oninput="calcLaminate()">
+        </div>
+        <div class="field">
+          <label>Способ укладки</label>
+          <select id="lm-reserve" onchange="calcLaminate()">
+            <option value="1.07">Прямая со смещением (+7% запас)</option>
+            <option value="1.15">Диагональная укладка (+15% запас)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Периметр комнат (без дверей), м</label>
+          <input type="number" id="lm-perim" value="32" min="2" max="500" oninput="calcLaminate()">
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Площадь с запасом:</span><strong id="lm-res-area">44.9 м²</strong></div>
+        <div class="res-item"><span>Упаковок (~2.13 м²/уп.):</span><strong id="lm-res-packs">22 уп.</strong></div>
+        <div class="res-item"><span>Плинтус (по 2,5 м):</span><strong id="lm-res-plinth">14 шт.</strong></div>
+      </div>
+    </div>
+
+    <!-- 10. РАДИАТОРЫ ОТОПЛЕНИЯ -->
+    <div id="panel-heating" class="card calc-panel" style="display:none;">
+      <h2>Расчёт секций радиаторов отопления</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Площадь комнаты, м²</label>
+          <input type="number" id="ht-area" value="18" min="4" max="200" oninput="calcHeating()">
+        </div>
+        <div class="field">
+          <label>Тип помещения</label>
+          <select id="ht-type" onchange="calcHeating()">
+            <option value="100">Квартира в новостройке (100 Вт/м²)</option>
+            <option value="120">Угловая комната / панорамные окна (120 Вт/м²)</option>
+            <option value="130">Частный дом / коттедж (130 Вт/м²)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Мощность 1 секции (500 мм)</label>
+          <select id="ht-sec" onchange="calcHeating()">
+            <option value="175">Биметалл (175 Вт / секция)</option>
+            <option value="190">Алюминий (190 Вт / секция)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Тепловая мощность:</span><strong id="ht-res-watt">1 800 Вт</strong></div>
+        <div class="res-item"><span>Количество секций:</span><strong id="ht-res-sec">11 секций</strong></div>
+      </div>
+    </div>
+
+    <!-- 11. ТЁПЛЫЙ ПОЛ -->
+    <div id="panel-warmfloor" class="card calc-panel" style="display:none;">
+      <h2>Расчёт электрического тёплого пола</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Свободная площадь обогрева, м²</label>
+          <input type="number" id="wf-area" value="6" min="1" max="100" oninput="calcWarmFloor()">
+        </div>
+        <div class="field">
+          <label>Помещение и покрытие</label>
+          <select id="wf-power" onchange="calcWarmFloor()">
+            <option value="150">Санузел / кухня под плитку (150 Вт/м²)</option>
+            <option value="180">Балкон / лоджия / первый этаж (180 Вт/м²)</option>
+            <option value="130">Комната под ламинат / кварцвинил (130 Вт/м²)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="res-item"><span>Мощность комплекта:</span><strong id="wf-res-watt">900 Вт</strong></div>
+        <div class="res-item"><span>Ток и защита в щите:</span><strong id="wf-res-amp">4.1 А (Автомат 10 А + УЗО 30 мА)</strong></div>
+      </div>
+    </div>
+
+       <!-- СПРАВОЧНИКИ (1 – 11) -->
+    <div id="ref-electro" class="card ref-panel">
+      <h2>Справочная таблица медного кабеля ВВГнг(А)-LS по ПУЭ</h2>
+      <table class="ref-table">
+        <thead><tr><th>Сечение жилы</th><th>Макс. мощность (220 В)</th><th>Автомат</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>1,5 мм²</td><td>до 3,3 кВт</td><td>10 А</td><td>Освещение, LED-подсветка</td></tr>
+          <tr><td>2,5 мм²</td><td>до 4,6 кВт</td><td>16 А</td><td>Розетки, стиральная машина, духовой шкаф</td></tr>
+          <tr><td>4,0 мм²</td><td>до 5,9 кВт</td><td>25 А</td><td>Варочная панель (2 конфорки), водонагреватель</td></tr>
+          <tr><td>6,0 мм²</td><td>до 8,0 кВт</td><td>32 А</td><td>Электрическая плита / мощная варочная панель</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-screed" class="card ref-panel" style="display:none;">
+      <h2>Нормы расхода сухих смесей для стяжки пола (на 10 мм слоя)</h2>
+      <table class="ref-table">
+        <thead><tr><th>Тип смеси</th><th>Расход на 10 мм / м²</th><th>Рекомендуемый слой</th><th>Пешее хождение</th></tr></thead>
+        <tbody>
+          <tr><td>Пескобетон / ЦПС М300</td><td>18–20 кг</td><td>30 – 100 мм</td><td>через 24–48 часов</td></tr>
+          <tr><td>Грубый ровнитель</td><td>16–18 кг</td><td>10 – 80 мм</td><td>через 12–24 часа</td></tr>
+          <tr><td>Финишный наливной пол</td><td>14–16 кг</td><td>3 – 30 мм</td><td>через 4–6 часов</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-plaster" class="card ref-panel" style="display:none;">
+      <h2>Нормы расхода штукатурки и шаг установки маяков</h2>
+      <table class="ref-table">
+        <thead><tr><th>Вид штукатурки</th><th>Расход на 10 мм / м²</th><th>Макс. слой</th><th>Шаг маяков</th></tr></thead>
+        <tbody>
+          <tr><td>Гипсовая (Rotband, Волма)</td><td>8,5 – 9,0 кг</td><td>до 50 мм</td><td>1,2 – 1,5 м</td></tr>
+          <tr><td>Цементно-песчаная (ЦПС)</td><td>15 – 17 кг</td><td>до 30 мм</td><td>1,2 – 1,5 м</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-putty" class="card ref-panel" style="display:none;">
+      <h2>Расход шпаклёвки в зависимости от качества подготовки (Q1–Q4)</h2>
+      <table class="ref-table">
+        <thead><tr><th>Вид шпаклёвки</th><th>Толщина слоя</th><th>Средний расход</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>Базовая гипсовая / цементная</td><td>2 – 5 мм</td><td>1,1 – 1,3 кг/м² на 1 мм</td><td>Выравнивание перепадов после штукатурки</td></tr>
+          <tr><td>Финишная полимерная (LR+)</td><td>0,5 – 1,5 мм</td><td>1,0 – 1,2 кг/м²</td><td>Подготовка стен под поклейку обоев (Q2–Q3)</td></tr>
+          <tr><td>Суперфинишная паста (Sheetrock)</td><td>0,2 – 0,5 мм</td><td>0,7 – 1,0 кг/м² на слой</td><td>Подготовка под покраску и боковой свет (Q4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-primer" class="card ref-panel" style="display:none;">
+      <h2>Правила выбора грунтовки под разные основания</h2>
+      <table class="ref-table">
+        <thead><tr><th>Основание</th><th>Рекомендуемый грунт</th><th>Расход на 1 слой</th><th>Время высыхания</th></tr></thead>
+        <tbody>
+          <tr><td>Газобетон, пеноблок, гипсолит</td><td>Грунт глубокого проникновения (в 2 слоя)</td><td>150 – 250 мл/м²</td><td>2 – 4 часа</td></tr>
+          <tr><td>Монолитный бетон (гладкий)</td><td>Бетоноконтакт с кварцевым наполнителем</td><td>250 – 350 мл/м²</td><td>3 – 4 часа</td></tr>
+          <tr><td>Шпаклёвка перед покраской / обоями</td><td>Акриловый грунт глубокого проникновения</td><td>100 – 150 мл/м²</td><td>1 – 2 часа</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-wallpaper" class="card ref-panel" style="display:none;">
+      <h2>Сколько полос получается из одного рулона обоев</h2>
+      <table class="ref-table">
+        <thead><tr><th>Длина рулона</th><th>Высота 2,5–2,7 м (без раппорта)</th><th>Высота 2,5–2,7 м (с раппортом 64 см)</th></tr></thead>
+        <tbody>
+          <tr><td>10,05 м (стандартный)</td><td>3 полные полосы</td><td>3 полосы (при высоте до 2,6 м)</td></tr>
+          <tr><td>25,0 м (под покраску)</td><td>9 полных полос</td><td>8–9 полос</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-paint" class="card ref-panel" style="display:none;">
+      <h2>Выбор степени блеска и класса стойкости краски</h2>
+      <table class="ref-table">
+        <thead><tr><th>Поверхность</th><th>Степень блеска</th><th>Класс истирания</th><th>Расход в 2 слоя</th></tr></thead>
+        <tbody>
+          <tr><td>Потолок</td><td>Глубокоматовая (2–3%)</td><td>2 или 3 класс</td><td>1 л на 4 – 5 м²</td></tr>
+          <tr><td>Стены в спальне и гостиной</td><td>Матовая / шелковисто-матовая (5–10%)</td><td>1 класс (моющаяся)</td><td>1 л на 4 – 4,5 м²</td></tr>
+          <tr><td>Кухня, прихожая, санузел</td><td>Полуматовая (15–20%)</td><td>1 класс (стойкая к мытью)</td><td>1 л на 3,5 – 4 м²</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-tile" class="card ref-panel" style="display:none;">
+      <h2>Выбор размера зубчатого шпателя и расхода плиточного клея</h2>
+      <table class="ref-table">
+        <thead><tr><th>Формат плитки</th><th>Высота зуба шпателя</th><th>Расход клея</th><th>Класс клея</th></tr></thead>
+        <tbody>
+          <tr><td>До 30×30 см</td><td>6–8 мм</td><td>3,5 – 4,5 кг/м²</td><td>C0 / C1</td></tr>
+          <tr><td>60×60 см (керамогранит)</td><td>10 мм</td><td>5,0 – 6,0 кг/м²</td><td>C1 / C2</td></tr>
+          <tr><td>60×120 см и крупнее</td><td>10–12 мм + на сдир</td><td>6,5 – 8,0 кг/м²</td><td>C2 S1 (эластичный)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-laminate" class="card ref-panel" style="display:none;">
+      <h2>Выбор класса ламината и толщины подложки</h2>
+      <table class="ref-table">
+        <thead><tr><th>Класс</th><th>Толщина доски</th><th>Подложка</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>32 класс (AC4)</td><td>8 мм</td><td>2 – 3 мм (ХПС / пробка)</td><td>Спальни, детские, гостиные</td></tr>
+          <tr><td>33 класс (AC5)</td><td>8 – 12 мм</td><td>2 – 3 мм (ХПС / хвойная)</td><td>Прихожие, кухни, офисы</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ref-heating" class="card ref-panel" style="display:none;">
+      <h2>Теплоотдача 1 секции радиатора (межосевое 500 мм)</h2>
+      <table class="ref-table">
+        <thead><tr><th>Тип радиатора</th><th>Мощность 1 секции</th><th>Рабочее давление</th><th>Применение</th></tr></thead>
+        <tbody>
+          <tr><td>Биметаллический</td><td>170 – 185 Вт</td><td>до 25–35 бар</td><td>Многоквартирные дома</td></tr>
+          <tr><td>Алюминиевый</td><td>185 – 200 Вт</td><td>до 16 бар</td><td>Частные дома с автономным котлом</td></tr>
+        </tbody>
+      </table>
+    </div>
+  <article>    <!-- ЭКСПЕРТНАЯ СТАТЬЯ ДЛЯ ПОИСКОВИКОВ И МОДЕРАЦИИ РСЯ -->
+    <article class="seo-article">
+      <h2>Как правильно рассчитать материалы для ремонта квартиры и не переплатить</h2>
+      <p>
+        Грамотная смета черновых и чистовых материалов экономит до 15–20% бюджета на повторных доставках и лишних остатках.
+        Онлайн-калькуляторы портала <strong>«Сам себе прораб»</strong> учитывают реальный строительный расход на квадратный метр,
+        потери при замешивании и технологический запас на подрезку.
+      </p>
+
+      <h3>5 главных правил при закупке черновых и чистовых материалов</h3>
+      <ul class="seo-list">
+        <li><strong>Электрика и защита щита:</strong> сечение медного кабеля ВВГнг(А)-LS подбирается строго по номиналу автоматического выключателя (1,5 мм² — автомат 10 А на свет, 2,5 мм² — автомат 16 А на розетки), а не по максимальной мощности прибора.</li>
+        <li><strong>Стяжка и штукатурка по маякам:</strong> перед расчётом мешков измерьте перепады основания лазерным уровнем минимум в 5 точках комнаты и берите среднюю толщину слоя с запасом 5–10%.</li>
+        <li><strong>Плитка и керамогранит:</strong> при прямой раскладке закладывайте 10% запаса на подрезку, при диагональной укладке или большом количестве коробов и углов — 15%.</li>
+        <li><strong>Обои с раппортом:</strong> при покупке обоев с крупным рисунком (шаг подгона 32 или 64 см) из стандартного 10-метрового рулона при высоте потолка 2,7 м выходит не 4, а только 3 полные полосы.</li>
+        <li><strong>Грунтовка и краска:</strong> сильно впитывающие основания (газобетон, гипсовая штукатурка) грунтуются в 2 слоя, а интерьерная краска всегда наносится минимум в 2 прохода после полного высыхания первого слоя.</li>
+      </ul>
+
+      <h2>Частые вопросы по строительным расчётам (FAQ)</h2>
+
+      <details class="faq-item" open>
+        <summary>Сколько мешков пескобетона М300 нужно на 1 м² стяжки толщиной 5 см?</summary>
+        <p>Средний расход сухой цементно-песчаной смеси (ЦПС М300) составляет 18–20 кг на 1 м² при толщине слоя 10 мм. На слой 50 мм потребуется около 95–100 кг смеси на квадратный метр, то есть 2,5 мешка по 40 кг на каждый квадратный метр пола.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Какой запас плитки и ламината нужно брать при покупке?</summary>
+        <p>Для прямой укладки ламината со смещением достаточно 7% запаса, для прямой укладки плитки — 10%. При диагональной раскладке или сложной геометрии комнат рекомендуется закладывать 15% запаса на подрезку и возможный бой.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Почему нельзя ставить автомат 25 А на кабель 2,5 мм² для обычных розеток?</summary>
+        <p>Бытовые розетки рассчитаны на номинальный ток 16 А. Если установить автомат на 25 А, при перегрузке тройника или неисправности прибора розетка и изоляция кабеля начнут оплавляться раньше, чем сработает тепловой расцепитель автомата.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как рассчитать количество рулонов обоев с учётом дверей и окон?</summary>
+        <p>Измерьте общий периметр комнаты и вычтите ширину дверных и оконных проёмов, если над и под ними не требуется оклейка целыми полосами. Полученную длину разделите на ширину рулона (1,06 м или 0,53 м) — так вы узнаете точное число целых полос.</p>
+      </details>
+    </article>
+</article>
+
+    
